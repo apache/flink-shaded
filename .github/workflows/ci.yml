@@ -44,15 +44,15 @@ jobs:
              -Plicense-check \
             | tee ${{ env.MVN_BUILD_OUTPUT_FILE }}
 
-      # Maven 3.9 prints mojo banners using the plugin's goal prefix
+      # Since Maven 3.9, mojo banners use the plugin's goal prefix
       # ("deploy:2.8.2:deploy") rather than its artifactId
       # ("maven-deploy-plugin:2.8.2:deploy"). flink-ci-tools' DeployParser and
-      # DependencyParser match on the artifactId spelling, so on Maven 3.9 they
+      # DependencyParser match on the artifactId spelling, so on Maven 3.9+ they
       # match nothing and the NOTICE check silently degrades to a no-op that
       # still exits 0. Rewrite the two affected banners back to the 3.8 spelling.
       # Remove this step once flink-ci-tools is bumped to a release containing
       # the parser fix from FLINK-40459.
-      - name: Normalize Maven 3.9 mojo banners for the license checker
+      - name: Normalize Maven 3.9+ mojo banners for the license checker
         run: |
           sed -E \
             -e 's/^(\[INFO\] --- )deploy:/\1maven-deploy-plugin:/' \
