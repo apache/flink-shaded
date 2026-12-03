@@ -29,7 +29,7 @@ When using these dependencies it is recommended to work directly against the sha
 
 ## Building
 
-Building requires Apache Maven 3.9.16 and JDK 11. The bundled Maven wrapper downloads and verifies that exact Maven version, so it is the recommended way to build:
+Building requires Apache Maven 3.10.2 and JDK 11. The bundled Maven wrapper downloads and verifies that exact Maven version, so it is the recommended way to build:
 
 ```
 ./mvnw clean package
